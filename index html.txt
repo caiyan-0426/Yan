@@ -1,0 +1,106 @@
+<!DOCTYPE html><html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>日幣換算台幣｜匯率查詢</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #e6f4ff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+    }
+    .card {
+      background: #ffffff;
+      padding: 24px;
+      border-radius: 16px;
+      width: 320px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+    }
+    h1 {
+      margin-top: 0;
+      font-size: 22px;
+      text-align: center;
+      color: #2b6cb0;
+    }
+    .rate {
+      text-align: center;
+      margin: 12px 0;
+      color: #444;
+      font-size: 14px;
+    }
+    input {
+      width: 100%;
+      padding: 10px;
+      font-size: 16px;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+      box-sizing: border-box;
+    }
+    button {
+      margin-top: 12px;
+      width: 100%;
+      padding: 10px;
+      border: none;
+      border-radius: 8px;
+      background: #63b3ed;
+      color: #fff;
+      font-size: 16px;
+      cursor: pointer;
+    }
+    button:hover {
+      background: #4299e1;
+    }
+    .result {
+      margin-top: 16px;
+      text-align: center;
+      font-size: 18px;
+      color: #2d3748;
+    }
+    footer {
+      margin-top: 16px;
+      text-align: center;
+      font-size: 12px;
+      color: #888;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>💱 日幣 → 台幣</h1>
+    <div class="rate" id="rateText">讀取即時匯率中…</div><input type="number" id="jpy" placeholder="輸入日幣金額" />
+<button onclick="convert()">換算成台幣</button>
+
+<div class="result" id="result"></div>
+<footer>資料來源：公開匯率 API</footer>
+
+  </div><script>
+let rate = 0;
+
+async function loadRate() {
+  try {
+    const res = await fetch('https://open.er-api.com/v6/latest/JPY');
+    const data = await res.json();
+    rate = data.rates.TWD;
+    document.getElementById('rateText').innerText = `1 日幣 = ${rate.toFixed(4)} 台幣`;
+  } catch (e) {
+    document.getElementById('rateText').innerText = '匯率載入失敗';
+  }
+}
+
+function convert() {
+  const jpy = parseFloat(document.getElementById('jpy').value);
+  if (isNaN(jpy)) {
+    document.getElementById('result').innerText = '請輸入金額';
+    return;
+  }
+  const twd = jpy * rate;
+  document.getElementById('result').innerText = `≈ ${twd.toFixed(2)} 台幣`;
+}
+
+loadRate();
+</script></body>
+</html>
